@@ -5,6 +5,7 @@ import com.design.patterns.bridge.contract.concrete.CsvExportFormat;
 import com.design.patterns.bridge.contract.concrete.DetailedReport;
 import com.design.patterns.bridge.contract.concrete.PdfExportFormat;
 import com.design.patterns.bridge.contract.concrete.SummaryReport;
+import java.util.Arrays;
 
 public class ReportExportBridgeDemo {
 
@@ -18,8 +19,6 @@ public class ReportExportBridgeDemo {
       new DetailedReport(new CsvExportFormat())
     };
 
-    for (AbstractReport report : reports) {
-      System.out.println(report.export());
-    }
+    Arrays.stream(reports).map(AbstractReport::export).forEach(System.out::println);
   }
 }
